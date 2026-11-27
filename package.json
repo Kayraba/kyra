@@ -1,0 +1,62 @@
+{
+  "name": "kyra",
+  "version": "1.8.0",
+  "private": true,
+  "description": "Kyra — farm planning and operations",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "start:lan": "next start -p 3000 -H 0.0.0.0",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "reset-password": "tsx scripts/reset-password.ts",
+    "backup": "tsx scripts/backup.ts",
+    "restore": "tsx scripts/restore.ts",
+    "test:all": "npm run test && npm run build && npm run test:e2e",
+    "postinstall": "node scripts/copy-map-worker.mjs && node scripts/bundle-migrations.mjs",
+    "demo": "node scripts/launch.mjs demo",
+    "launch": "node scripts/launch.mjs app",
+    "prebuild": "node scripts/bundle-migrations.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@next/env": "^16.4.6",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.73.0",
+    "maplibre-gl": "^6.18.0",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@netlify/plugin-nextjs": "^5.16.9",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

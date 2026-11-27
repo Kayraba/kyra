@@ -1,0 +1,12 @@
+# Netlify: build and run Kyra as a Next.js site (Netlify's Next.js runtime is added automatically).
+# Kyra also needs a PostgreSQL database and a few settings — see DEPLOY.md, "Netlify".
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
