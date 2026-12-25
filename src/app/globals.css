@@ -807,3 +807,17 @@ details[open] > summary:not(.list-none)::before {
     display: none !important;
   }
 }
+
+/* Posters: the print-only copy that the poster print page adds to <body>. */
+.poster-print-root { display: none; }
+.poster-print-sheet {
+  box-sizing: border-box;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.poster-print-sheet:last-child { break-after: auto; page-break-after: auto; }
+/* 0.4 mm less than the paper, so rounding never pushes a blank page out. */
+@media print { .poster-print-sheet { max-height: calc(100vh - 0.4mm); } }

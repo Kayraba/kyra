@@ -15,6 +15,7 @@ Kyra keeps a farm's crops, planting batches, blocks, tasks, harvests and field n
 - **Farm map.** Draw blocks by clicking, by walking the corners with a phone's GPS, or by typing coordinates. Areas measured automatically. GeoJSON import/export.
 - **Weather.** 10-day forecast for the farm (Open-Meteo) with frost, heat, rain and wind alerts at thresholds you choose.
 - **Sales & costs.** Customers, sales with line items, payments, costs linked to batches or crops, margin per crop, printable receipts, CSV for the accountant. Workers don't see money.
+- **Posters & print.** Keep the farm's posters and flyers (PDF, JPEG, PNG or WebP, up to 5 MB) where the whole team can print them on A5, A4, A3, A2 or Letter, in portrait or landscape, edge to edge or with a white border, several copies at once. Download them for a print shop, or share them from a phone (WhatsApp, email…). The owner and managers add and remove them; everyone on the farm can print.
 - **Reports.** Harvest by crop, yield per hectare by block, task completion, money. Yield estimates from your own history (or "not enough data").
 - **Team roles.** Owner, manager, worker, viewer, via one-time invite links.
 - **Gemini assistant and photo check (optional).** Answers questions about the farm's own records; describes possible causes in a crop photo without diagnosing. Read-only.

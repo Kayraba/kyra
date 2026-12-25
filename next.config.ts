@@ -45,6 +45,15 @@ const nextConfig: NextConfig = {
           ...(process.env.KYRA_SECURE_COOKIES === "true" ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
         ],
       },
+      {
+        // A poster file may be shown in a frame on Kyra's own print page (PDF preview and printing).
+        // Later rules win, so this replaces the two framing headers above for this path only.
+        source: "/farms/:farmId/posters/:posterId/file",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'self'" },
+        ],
+      },
     ];
   },
 };

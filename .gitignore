@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.netlify/
+data/
+dist/
+test-results/
+playwright-report/
+.env
+.env.local
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+public/maplibre/
+.e2e-data/

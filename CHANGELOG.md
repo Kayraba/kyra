@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.0 — 2026-12-25
+
+### Added
+- **Posters & print** (menu → Record → Posters & print). Upload the farm's posters and flyers as a PDF or a picture (JPEG, PNG, WebP, up to 5 MB; larger pictures are made smaller on the device). Everyone on the farm can open, print, download or share them; the owner and managers add, rename and remove them.
+  - Pictures print from Kyra itself: choose the paper (A5, A4, A3, A2, Letter), portrait or landscape, whole poster or fill-and-trim, a white border, and the number of copies. Only the poster reaches the printer: no menus, no page margins, exactly one sheet per copy.
+  - PDFs show in a preview and print through the browser's own PDF printing, so they stay sharp. "Open" and "Download" are there for phones that can't preview PDFs.
+  - "Share" sends the file straight to WhatsApp, email and other apps on phones that support it.
+  - Files are checked by their content (not their name), stored in the database (works on Netlify), included in farm backups (backup format 5) and visible to members of the farm only.
+
+### Fixed
+- **The repository builds again.** The `src/` folder had been flattened and `public/` was missing (no service worker or icon), so `npm run build` could not find any `@/…` import. The folders are back where `tsconfig.json`, the tests and the scripts expect them, and a `.gitignore` keeps `node_modules`, `.next`, local databases and `.env.local` out of git.
+
 ## 1.8.0 — 2026-11-27
 
 ### Added

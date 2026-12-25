@@ -1,6 +1,6 @@
 "use client";
 import { useT } from "@/i18n/client";
-import { BarChart3, Banknote, BookOpen, CalendarRange, ChevronDown, CloudSun, FlaskConical, GanttChart, LayoutDashboard, LayoutGrid, ListChecks, Map, Menu, NotebookPen, Package, Settings, Sheet, Smartphone, Sparkles, Sun, Wheat, X, type LucideIcon } from "lucide-react";
+import { BarChart3, Banknote, BookOpen, CalendarRange, ChevronDown, CloudSun, FlaskConical, GanttChart, LayoutDashboard, LayoutGrid, ListChecks, Map, Menu, NotebookPen, Package, Printer, Settings, Sheet, Smartphone, Sparkles, Sun, Wheat, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -33,6 +33,7 @@ const GROUPS: { title: string | null; items: Item[] }[] = [
       { href: "/log", label: "Field log", icon: NotebookPen },
       { href: "/seeds", label: "Seeds", icon: Package },
       { href: "/money", label: "Sales & costs", icon: Banknote, money: true },
+      { href: "/posters", label: "Posters & print", icon: Printer },
     ],
   },
   {

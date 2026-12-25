@@ -8,7 +8,8 @@ import { AppError, invalid } from "./errors";
 import { verifyPassword } from "./auth-core";
 
 export const BACKUP_FORMAT = "kyra-farm-backup";
-export const BACKUP_VERSION = 4; // 4: beds, seed lots and their ledger, note titles and photos
+export const BACKUP_VERSION = 5; // 5: posters
+// 4: beds, seed lots and their ledger, note titles and photos
 // 2: fertiliser products, rates on feeding steps, applications
 
 type Row = Record<string, unknown>;
@@ -38,6 +39,7 @@ const TABLES: TableSpec[] = [
   { table: "expenses", refs: { crop_id: "crops", planting_id: "plantings", block_id: "blocks" }, users: ["created_by"] },
   { table: "seed_lots", refs: { crop_id: "crops" }, users: ["created_by"] },
   { table: "seed_movements", refs: { lot_id: "seed_lots", planting_id: "plantings" }, users: ["recorded_by"] },
+  { table: "posters", refs: {}, users: ["created_by"] },
 ];
 
 const FARM_FIELDS = ["name", "location", "timezone", "area_unit", "currency", "latitude", "longitude", "settings"];
